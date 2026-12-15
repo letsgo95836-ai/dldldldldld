@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMART PRINT</title><link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="identity"><strong>SMART PRINT</strong><span id="subtitle">종이를 아끼기 위해 공부하기 불편해져서는 안 된다</span></div>
+<nav aria-label="화면 이동"><button data-page="home">① 파일 선택</button><button data-page="register">② 빈 페이지 확인</button><button data-page="list">③ 미리보기 · 저장</button></nav></header>
+<main>
+<p class="demo">화면 뼈대 · 샘플 5페이지 표시 중 — 실제 PDF 분석·변환·저장은 아직 지원하지 않습니다.</p>
+<section id="home" aria-label="파일 선택">
+<div class="workspace"><div class="stack">
+<div class="panel"><h1>PDF 선택</h1><div class="dropzone"><span class="file-icon" aria-hidden="true">⇧</span><p>PDF 파일을 끌어다 놓거나 클릭해서 선택하세요</p><small>20MB 이하 · 50페이지 이하 · 암호 설정/손상 PDF는 지원하지 않음</small><input type="file" id="file" accept=".pdf,application/pdf" aria-label="PDF 파일 선택"></div><p id="file-status" class="file-status">샘플.pdf · 5페이지 · 화면 확인용 샘플</p><p id="file-error" role="alert"></p></div>
+<div class="panel"><label for="range"><b>페이지 범위</b> <small>(선택 · 비워 두면 전체)</small></label><input id="range" type="text" placeholder="예: 1-5, 8, 10-12" aria-describedby="range-help range-error"><p id="range-help" class="muted">범위 밖 페이지는 분석과 출력에서 제외됩니다. 입력 오류가 있으면 최적화 실행 버튼이 비활성화됩니다.</p><p id="range-error" role="alert"></p></div>
+<div class="panel"><p class="caption">페이지 썸네일</p><div id="thumbnails" class="thumbs"></div></div>
+</div><aside><div class="panel"><h2>설정 <small>(선택)</small></h2>
+<label for="scale">최소 축소 비율 <output id="scale-value">90%</output></label><input id="scale" type="range" min="70" max="100" step="5" value="90"><div class="limits"><span>70%</span><span>100%</span></div>
+<label for="margin">가장자리 여백 <output id="margin-value">15mm</output></label><input id="margin" type="range" min="5" max="30" step="5" value="15"><div class="limits"><span>5mm</span><span>30mm</span></div>
+<div class="fixed"><div>콘텐츠 간격<br><b>5mm 고정</b></div><div>용지<br><b>A4 고정</b></div></div>
+<label for="price">인쇄 장당 단가 (선택)</label><div class="price"><input id="price" type="number" min="0" step="1" placeholder="입력하지 않으면 종이 절약량만 표시"><span>원</span></div></div>
+<button id="optimize" class="primary wide" data-page="register">최적화 실행 <small>(샘플 화면)</small></button><p class="footnote">파일 선택 이후 일반 문서 2회, 빈 페이지 확인 문서 3회 클릭으로 완료</p></aside></div>
+</section>
+<section id="register" aria-label="빈 페이지 확인" hidden>
+<div class="alert">ⓘ　빈 페이지로 추정되는 페이지가 있습니다. 삭제 전 확인해 주세요.</div>
+<div class="workspace"><div class="panel"><div class="panel-heading"><h1>페이지 목록</h1><small>점선 = 빈 페이지 후보 · 후보마다 "유지" 선택 가능</small></div><div id="page-list" class="pages"></div></div>
+<aside><div class="panel"><h2>빈 페이지 감도</h2><p>판정 기준을 바꾸면 후보 목록을 다시 분석합니다</p><input aria-label="빈 페이지 감도" type="range" value="20" disabled><div class="limits"><span>보수적 (기본)</span><span>적극적</span></div><p class="muted">"유지"로 지정한 페이지는 다시 분석해도 유지됩니다.</p><small>샘플 화면에서는 감도 분석을 실행하지 않습니다.</small></div>
+<div class="panel totals"><p>빈 페이지 후보 <b>1페이지</b></p><p>유지 선택 <b id="kept">0페이지</b></p><hr><p>삭제 예정 <b id="removed">1페이지</b></p></div>
+<button class="primary wide" data-page="list">삭제 확인 <small>(샘플 화면)</small></button><button class="wide" data-page="home">파일 선택으로</button></aside></div>
+</section>
+<section id="list" aria-label="미리보기 및 저장" hidden>
+<div class="workspace"><div class="panel"><div class="comparison"><div><p class="caption">원본 (5페이지)</p><div id="original" class="preview-pages"></div></div><div><p class="caption">결과 (샘플 미리보기)</p><div id="result" class="preview-pages"></div></div></div><p class="disclaimer">축소 비율은 가독성의 대리 지표이며 실제 글자 크기를 보장하지 않습니다. 미리보기에서 여백과 풀이 공간을 확인해 주세요.</p></div>
+<aside><div class="panel"><h2>인쇄 조건</h2><p class="caption">인쇄 방식</p><div class="segments" aria-label="인쇄 방식"><button data-print="single" aria-pressed="true">단면</button><button data-print="double" aria-pressed="false">양면</button></div><p class="caption">과금 방식</p><div class="segments" aria-label="과금 방식"><button data-billing="sheet" aria-pressed="true">장당</button><button data-billing="side" aria-pressed="false">면당</button></div></div>
+<div class="panel totals"><h2>절약량</h2><p>원본 <span id="original-count">5장</span></p><p>결과 <span>미산정</span></p><hr><p><b>절약</b><b>미산정</b></p><p class="muted">실제 PDF 분석 후 표시됩니다. 샘플로 절약 효과를 계산하지 않습니다.</p></div><button class="primary wide" disabled>PDF 저장</button><p class="footnote">원본은 그대로 두고 [파일명]_optimized.pdf로 새로 저장</p><button class="wide" data-page="register">빈 페이지 확인으로</button><button class="wide" data-page="home">다른 파일 선택</button></aside></div>
+</section>
+</main></body></html>
